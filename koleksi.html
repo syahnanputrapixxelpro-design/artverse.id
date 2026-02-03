@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koleksi Lengkap | ArtVerse.ID</title>
+    <meta name="description" content="Jelajahi koleksi furnitur dan dekorasi rumah minimalis terbaik.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- CORE STYLES (Design System) --- */
+        :root {
+            --bg-color: #fcfbf7;
+            --primary-accent: #8c7662;
+            --secondary-accent: #e8e3dd;
+            --text-dark: #1a1a1a;
+            --text-grey: #666666;
+            --white: #ffffff;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            --max-width: 1200px;
+            --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            --radius-md: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            padding-top: 80px;
+            /* Offset for fixed navbar */
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-serif);
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        p {
+            color: var(--text-grey);
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-accent);
+            color: var(--white);
+            padding: 12px 28px;
+            border: 1px solid var(--primary-accent);
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 2px;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-accent);
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            background-color: rgba(252, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            z-index: 1002;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-accent);
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 1002;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-dark);
+            transition: 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                background: var(--bg-color);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 30px;
+                z-index: 1001;
+                transform: translateY(-100%);
+                opacity: 0;
+                pointer-events: none;
+                transition: var(--transition);
+            }
+
+            .nav-links a {
+                font-size: 1.5rem;
+                font-family: var(--font-serif);
+            }
+
+            #nav-check:checked~.nav-links {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            #nav-check:checked~.hamburger span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 6px);
+            }
+
+            #nav-check:checked~.hamburger span:nth-child(2) {
+                opacity: 0;
+            }
+
+            #nav-check:checked~.hamburger span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -6px);
+            }
+        }
+
+        /* =========================================
+           COLLECTION PAGE STYLES
+           ========================================= */
+
+        /* 1. HERO - Minimalist Banner */
+        .collection-hero {
+            padding: 80px 0 40px;
+            text-align: center;
+            background: linear-gradient(to bottom, #fcfbf7, #ffffff);
+        }
+
+        .collection-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Decorative underline */
+        .collection-hero h1::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--primary-accent);
+            margin: 20px auto 0;
+        }
+
+        .collection-hero p {
+            max-width: 500px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* 2. FILTER BAR - Sticky */
+        .filter-bar {
+            position: sticky;
+            top: 80px;
+            /* Below fixed navbar */
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+            z-index: 900;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 40px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .filter-list {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .filter-btn {
+            background: none;
+            border: 1px solid transparent;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: var(--text-grey);
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-accent);
+            color: var(--white);
+            box-shadow: 0 4px 10px rgba(140, 118, 98, 0.2);
+        }
+
+        /* 3. PRODUCT GRID - Creative Hover */
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px 30px;
+            padding-bottom: 100px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .pc-image {
+            position: relative;
+            aspect-ratio: 1/1.2;
+            background: var(--secondary-accent);
+            overflow: hidden;
+        }
+
+        .pc-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        /* Zoom effect on hover */
+        .product-card:hover .pc-image img {
+            transform: scale(1.08);
+        }
+
+        /* "Beli" Button - Proportional Style */
+        .add-btn {
+            display: inline-block;
+            margin-top: 12px;
+            background: var(--primary-accent);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 4px;
+            /* More modern, professional look */
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            transition: var(--transition);
+            width: 100%;
+            /* Fill the info area */
+            box-shadow: 0 4px 10px rgba(140, 118, 98, 0.15);
+        }
+
+        .add-btn:hover {
+            background: var(--text-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .pc-info {
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .pc-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-grey);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .pc-title {
+            font-size: 1.1rem;
+            font-family: var(--font-serif);
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .pc-price {
+            font-weight: 500;
+            color: var(--primary-accent);
+        }
+
+        /* 4. SHOP THE LOOK - Interactive Hotspots */
+        .shop-look {
+            background: var(--secondary-accent);
+            padding: 100px 0;
+        }
+
+        .look-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .look-image-box {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Hotspot Dots */
+        .hotspot {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: #fff;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+            }
+        }
+
+        .tooltip {
+            position: absolute;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: #fff;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+        }
+
+        .hotspot:hover .tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            visibility: visible;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .collection-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .filter-list {
+                gap: 10px;
+                justify-content: flex-start;
+                padding: 0 24px;
+            }
+
+            .pc-info {
+                padding: 15px 10px;
+            }
+
+            .pc-title {
+                font-size: 0.95rem;
+            }
+
+            .add-btn {
+                padding: 8px 12px;
+                font-size: 0.75rem;
+            }
+
+            .collection-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px 15px;
+            }
+
+            /* 2 col on mobile */
+            .look-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .look-image-box {
+                order: 1;
+            }
+
+            .look-text {
+                order: 2;
+                text-align: center;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background-color: #fff;
+            padding: 80px 0 30px;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col .logo {
+            margin-bottom: 24px;
+            display: block;
+            font-size: 1.5rem;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            text-decoration: none;
+            color: var(--text-grey);
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-accent);
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+        }
+
+        /* FLOATING BUTTONS */
+        .floating-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 9999;
+        }
+
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+        }
+
+        .wa-btn {
+            background-color: #25D366;
+            color: white;
+        }
+
+        .wa-btn:hover {
+            transform: scale(1.1);
+            background-color: #20BA56;
+        }
+
+        .back-top-btn {
+            background-color: var(--primary-accent);
+            color: white;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .back-top-btn.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-top-btn:hover {
+            background-color: var(--text-dark);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container nav-wrapper">
+            <a href="index.html" class="logo">ArtVerse.ID</a>
+            <input type="checkbox" id="nav-check" class="menu-toggle">
+            <label for="nav-check" class="hamburger">
+                <span></span><span></span><span></span>
+            </label>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang</a></li>
+                <li><a href="koleksi.html">Koleksi</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="https://wa.me/895639068080">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="collection-hero container">
+        <h1>Curated Collections</h1>
+        <p>Temukan potongan favorit yang akan mendefinisikan ulang ruang hidup Anda.</p>
+    </header>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+        <ul class="filter-list container">
+            <li><button class="filter-btn active" onclick="filterItems('all')">All</button></li>
+            <li><button class="filter-btn" onclick="filterItems('painting')">Painting</button></li>
+            <li><button class="filter-btn" onclick="filterItems('sculpture')">Sculpture</button></li>
+            <li><button class="filter-btn" onclick="filterItems('photo')">Photography</button></li>
+            <li><button class="filter-btn" onclick="filterItems('mixed')">Mixed Media</button></li>
+        </ul>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <section class="container collection-grid" id="productGrid">
+
+        <!-- Item 1 -->
+        <div class="product-card" data-category="painting">
+            <div class="pc-image">
+                <img src="assets/7.webp"
+                    alt="Abstract Painting">
+            </div>
+            <div class="pc-info">
+                <span class="pc-category">Painting</span>
+                <h3 class="pc-title">Midnight Stroke</h3>
+                <span class="pc-price">Rp 12.500.000</span>
+                <a href="https://wa.me/895639068080?text=Halo%20ArtVerse.ID,%20saya%20ingin%20membeli%20Midnight%20Stroke%20dengan%20harga%20Rp%2012.500.000"
+                    class="add-btn" target="_blank">Beli Sekarang</a>
+            </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="product-card" data-category="sculpture">
+            <div class="pc-image">
+                <img src="assets/8.jpg"
+                    alt="Bronze Sculpture">
+            </div>
+            <div class="pc-info">
+                <span class="pc-category">Sculpture</span>
+                <h3 class="pc-title">The Thinker V2</h3>
+                <span class="pc-price">Rp 8.250.000</span>
+                <a href="https://wa.me/895639068080?text=Halo%20ArtVerse.ID,%20saya%20ingin%20membeli%20The%20Thinker%20V2%20dengan%20harga%20Rp%208.250.000"
+                    class="add-btn" target="_blank">Beli Sekarang</a>
+            </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="product-card" data-category="photo">
+            <div class="pc-image">
+                <img src="assets/9.webp"
+                    alt="Photography Print">
+            </div>
+            <div class="pc-info">
+                <span class="pc-category">Photography</span>
+                <h3 class="pc-title">Urban Solitude</h3>
+                <span class="pc-price">Rp 4.500.000</span>
+                <a href="https://wa.me/895639068080?text=Halo%20ArtVerse.ID,%20saya%20ingin%20membeli%20Urban%20Solitude%20dengan%20harga%20Rp%204.500.000"
+                    class="add-btn" target="_blank">Beli Sekarang</a>
+            </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="product-card" data-category="painting">
+            <div class="pc-image">
+                <img src="assets/10.jpg"
+                    alt="Oil Painting">
+            </div>
+            <div class="pc-info">
+                <span class="pc-category">Painting</span>
+                <h3 class="pc-title">Autumn Breeze</h3>
+                <span class="pc-price">Rp 15.200.000</span>
+                <a href="https://wa.me/895639068080?text=Halo%20ArtVerse.ID,%20saya%20ingin%20membeli%20Autumn%20Breeze%20dengan%20harga%20Rp%2015.200.000"
+                    class="add-btn" target="_blank">Beli Sekarang</a>
+            </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="product-card" data-category="sculpture">
+            <div class="pc-image">
+                <img src="assets/11.jpg"
+                    alt="Modern Bust">
+            </div>
+            <div class="pc-info">
+                <span class="pc-category">Sculpture</span>
+                <h3 class="pc-title">Roman Echo</h3>
+                <span class="pc-price">Rp 9.500.000</span>
+                <a href="https://wa.me/895639068080?text=Halo%20ArtVerse.ID,%20saya%20ingin%20membeli%20Roman%20Echo%20dengan%20harga%20Rp%209.500.000"
+                    class="add-btn" target="_blank">Beli Sekarang</a>
+            </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="product-card" data-category="mixed">
+            <div class="pc-image">
+                <img src="assets/12.jpg"
+                    alt="Mixed Media">
+            </div>
+            <div class="pc-info">
+                <span class="pc-category">Mixed Media</span>
+                <h3 class="pc-title">Chaos Theory</h3>
+                <span class="pc-price">Rp 6.320.000</span>
+                <a href="https://wa.me/895639068080?text=Halo%20ArtVerse.ID,%20saya%20ingin%20membeli%20Chaos%20Theory%20dengan%20harga%20Rp%206.320.000"
+                    class="add-btn" target="_blank">Beli Sekarang</a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SHOP THE LOOK -->
+    <section class="shop-look">
+        <div class="container look-layout">
+            <div class="look-image-box">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=800&auto=format&fit=crop"
+                    alt="Room Setup">
+
+                <!-- Hotspots -->
+                <div class="hotspot" style="top: 40%; left: 30%;">
+                    <div class="tooltip">Oil Painting - Rp 15jt</div>
+                </div>
+                <div class="hotspot" style="top: 65%; left: 60%;">
+                    <div class="tooltip">Marble Table - Rp 8jt</div>
+                </div>
+                <div class="hotspot" style="top: 25%; left: 75%;">
+                    <div class="tooltip">Bronze Statue - Rp 4jt</div>
+                </div>
+            </div>
+            <div class="look-text">
+                <h2>Shop The Look</h2>
+                <p>Tidak yakin bagaimana memadukan produk kami? Lihat inspirasi penataan ruangan ini.</p>
+                <br>
+                <a href="#" class="btn"
+                    style="background: transparent; border-color: var(--text-dark); color: var(--text-dark);">Lihat
+                    Semua Inspirasi</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom: 20px;">ArtVerse.ID</a>
+                <p>Estetika minimalis untuk gaya hidup modern.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Menu</h4>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="#">Produk</a></li>
+                    <li><a href="tentang.html">Tentang</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Bantuan</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Pengiriman</a></li>
+                    <li><a href="#">Retur</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Sosial</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container"
+            style="text-align: center; border-top: 1px solid #ddd; padding-top: 20px; margin-top: 20px;">
+            <small>&copy; 2026 ArtVerse.ID. All rights reserved.</small>
+        </div>
+    </footer>
+
+    <script>
+        function filterItems(category) {
+            // Update Active Button
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter Items
+            const items = document.querySelectorAll('.product-card');
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                    // Optional: Fade in animation could be added here
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+    <!-- FLOATING ACTIONS -->
+    <div class="floating-container">
+        <a href="#" class="float-btn back-top-btn" id="backToTop">↑</a>
+        <a href="https://wa.me/895639068080" class="float-btn wa-btn" target="_blank">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.496.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.506-.669-.514-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.015-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.084 1.759-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+            </svg>
+        </a>
+    </div>
+
+    <script>
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) backToTopBtn.classList.add('visible');
+            else backToTopBtn.classList.remove('visible');
+        });
+        backToTopBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+
+</html>

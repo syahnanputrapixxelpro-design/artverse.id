@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jurnal Seni & Kurasi | ArtVerse.ID</title>
+    <meta name="description"
+        content="Kumpulan artikel inspiratif tentang lukisan, patung, dan apresiasi seni untuk hunian.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- CORE STYLES --- */
+        :root {
+            --bg-color: #fcfbf7;
+            --primary-accent: #8c7662;
+            --secondary-accent: #e8e3dd;
+            --text-dark: #1a1a1a;
+            --text-grey: #666666;
+            --white: #ffffff;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            --max-width: 1200px;
+            --transition: all 0.3s ease;
+            --radius-md: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            padding-top: 80px;
+            /* Offset for fixed navbar */
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-serif);
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        p {
+            color: var(--text-grey);
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-accent);
+            color: var(--white);
+            padding: 12px 28px;
+            border: 1px solid var(--primary-accent);
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 2px;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-accent);
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            background-color: rgba(252, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            z-index: 1002;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-accent);
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 1002;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-dark);
+            transition: 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                background: var(--bg-color);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 30px;
+                z-index: 1001;
+                transform: translateY(-100%);
+                opacity: 0;
+                pointer-events: none;
+                transition: var(--transition);
+            }
+
+            .nav-links a {
+                font-size: 1.5rem;
+                font-family: var(--font-serif);
+            }
+
+            #nav-check:checked~.nav-links {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            #nav-check:checked~.hamburger span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 6px);
+            }
+
+            #nav-check:checked~.hamburger span:nth-child(2) {
+                opacity: 0;
+            }
+
+            #nav-check:checked~.hamburger span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -6px);
+            }
+        }
+
+        /* =========================================
+           BLOG PAGE STYLES
+           ========================================= */
+
+        /* 1. HEADER & SEARCH */
+        .blog-header {
+            text-align: center;
+            padding: 80px 0 60px;
+        }
+
+        .blog-header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 20px 30px;
+            border: 2px solid #eee;
+            border-radius: 50px;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+            background: #fff;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-accent);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-grey);
+            font-size: 1.2rem;
+            pointer-events: none;
+        }
+
+        /* 2. BLOG GRID */
+        .blog-section {
+            padding-bottom: 120px;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 50px;
+        }
+
+        .article-card {
+            background: #fff;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .article-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            border-color: var(--secondary-accent);
+        }
+
+        .art-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .art-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .article-card:hover .art-img img {
+            transform: scale(1.05);
+        }
+
+        .art-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .art-meta {
+            font-size: 0.8rem;
+            color: var(--primary-accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .art-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .art-content p {
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .read-more {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            border-bottom: 1px solid var(--primary-accent);
+            padding-bottom: 2px;
+            align-self: flex-start;
+            transition: var(--transition);
+        }
+
+        .read-more:hover {
+            color: var(--primary-accent);
+        }
+
+        /* No Results Message */
+        .no-results {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-grey);
+            display: none;
+            padding: 50px 0;
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 768px) {
+            .blog-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background-color: #fff;
+            padding: 80px 0 30px;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col .logo {
+            margin-bottom: 24px;
+            display: block;
+            font-size: 1.5rem;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            text-decoration: none;
+            color: var(--text-grey);
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-accent);
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+        }
+
+        /* FLOATING BUTTONS */
+        .floating-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 9999;
+        }
+
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+        }
+
+        .wa-btn {
+            background-color: #25D366;
+            color: white;
+        }
+
+        .wa-btn:hover {
+            transform: scale(1.1);
+            background-color: #20BA56;
+        }
+
+        .back-top-btn {
+            background-color: var(--primary-accent);
+            color: white;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .back-top-btn.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-top-btn:hover {
+            background-color: var(--text-dark);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="container nav-wrapper">
+            <a href="index.html" class="logo">ArtVerse.ID</a>
+            <input type="checkbox" id="nav-check" class="menu-toggle">
+            <label for="nav-check" class="hamburger">
+                <span></span><span></span><span></span>
+            </label>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang</a></li>
+                <li><a href="koleksi.html">Koleksi</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="https://wa.me/895639068080">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="blog-header container">
+        <h1>Jurnal & Inspirasi</h1>
+        <p>Temukan ide segar untuk menciptakan ruang impian Anda.</p>
+        <br>
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input"
+                placeholder="Cari artikel (e.g. Lukisan, Patung)...">
+            <div class="search-icon">🔍</div>
+        </div>
+    </header>
+
+    <section class="blog-section container">
+        <div class="blog-grid" id="blogGrid">
+
+            <!-- Article 1 -->
+            <article class="article-card">
+                <div class="art-img">
+                    <img src="assets/blog-1.jpg"
+                        alt="Abstract Painting">
+                </div>
+                <div class="art-content">
+                    <div class="art-meta">Lukisan • Feb 2026</div>
+                    <h3>Pesona Lukisan Abstrak dalam Ruang Minimalis</h3>
+                    <p>Bagaimana goresan tanpa bentuk konkrit dapat memberikan "nyawa" dan emosi mendalam pada ruangan
+                        yang sunyi.</p>
+                    <a href="pesona-lukisan-abstrak-ruang-minimalis.html" class="read-more">Baca Selengkapnya</a>
+                </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="article-card">
+                <div class="art-img">
+                    <img src="assets/blog-2.jpeg"
+                        alt="Sculpture Art">
+                </div>
+                <div class="art-content">
+                    <div class="art-meta">Patung • Jan 2026</div>
+                    <h3>Estetika Patung Kontemporer: Sentuhan Artistik</h3>
+                    <p>Patung bukan hanya untuk museum. Temukan cara menempatkan objek tiga dimensi ini sebagai focal
+                        point di sudut rumah Anda.</p>
+                    <a href="estetika-patung-kontemporer-artistik.html" class="read-more">Baca Selengkapnya</a>
+                </div>
+            </article>
+
+            <!-- Article 3 -->
+            <article class="article-card">
+                <div class="art-img">
+                    <img src="assets/blog-3.jpg"
+                        alt="Gallery Wall">
+                </div>
+                <div class="art-content">
+                    <div class="art-meta">Kurasi • Jan 2026</div>
+                    <h3>Mengkurasi 'Gallery Wall' di Rumah Sendiri</h3>
+                    <p>Panduan menyusun berbagai karya seni, mulai dari sketsa hingga fotografi, menjadi satu instalasi
+                        dinding yang harmonis.</p>
+                    <a href="panduan-gallery-wall-rumah.html" class="read-more">Baca Selengkapnya</a>
+                </div>
+            </article>
+
+            <div class="no-results" id="noResults">
+                <p>Maaf, tidak ada artikel yang cocok dengan pencarian Anda.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom: 20px;">ArtVerse.ID</a>
+                <p>Estetika minimalis untuk gaya hidup modern.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Menu</h4>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="#">Produk</a></li>
+                    <li><a href="tentang.html">Tentang</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Bantuan</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Pengiriman</a></li>
+                    <li><a href="#">Retur</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Sosial</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container"
+            style="text-align: center; border-top: 1px solid #ddd; padding-top: 20px; margin-top: 20px;">
+            <small>&copy; 2026 ArtVerse.ID. All rights reserved.</small>
+        </div>
+    </footer>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const articles = document.querySelectorAll('.article-card');
+        const noResults = document.getElementById('noResults');
+
+        searchInput.addEventListener('keyup', function (e) {
+            const term = e.target.value.toLowerCase();
+            let hasResults = false;
+
+            articles.forEach(article => {
+                const title = article.querySelector('h3').textContent.toLowerCase();
+                const desc = article.querySelector('p').textContent.toLowerCase();
+
+                if (title.includes(term) || desc.includes(term)) {
+                    article.style.display = 'flex';
+                    hasResults = true;
+                } else {
+                    article.style.display = 'none';
+                }
+            });
+
+            if (hasResults) {
+                noResults.style.display = 'none';
+            } else {
+                noResults.style.display = 'block';
+            }
+        });
+    </script>
+    <!-- FLOATING ACTIONS -->
+    <div class="floating-container">
+        <a href="#" class="float-btn back-top-btn" id="backToTop">↑</a>
+        <a href="https://wa.me/895639068080" class="float-btn wa-btn" target="_blank">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.496.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.506-.669-.514-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.015-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.084 1.759-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+            </svg>
+        </a>
+    </div>
+
+    <script>
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) backToTopBtn.classList.add('visible');
+            else backToTopBtn.classList.remove('visible');
+        });
+        backToTopBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+
+</html>
